@@ -1,0 +1,272 @@
+
+;; Function main (main, funcdef_no=0, decl_uid=2345, cgraph_uid=1, symbol_order=1)
+
+verify found no changes in insn with uid = 12.
+verify found no changes in insn with uid = 18.
+verify found no changes in insn with uid = 24.
+verify found no changes in insn with uid = 30.
+verify found no changes in insn with uid = 43.
+verify found no changes in insn with uid = 63.
+
+
+main
+
+Dataflow summary:
+;;  fully invalidated by EH 	 0 [ax] 1 [dx] 2 [cx] 4 [si] 5 [di] 8 [st] 9 [st(1)] 10 [st(2)] 11 [st(3)] 12 [st(4)] 13 [st(5)] 14 [st(6)] 15 [st(7)] 17 [flags] 18 [fpsr] 20 [xmm0] 21 [xmm1] 22 [xmm2] 23 [xmm3] 24 [xmm4] 25 [xmm5] 26 [xmm6] 27 [xmm7] 28 [mm0] 29 [mm1] 30 [mm2] 31 [mm3] 32 [mm4] 33 [mm5] 34 [mm6] 35 [mm7] 36 [r8] 37 [r9] 38 [r10] 39 [r11] 44 [xmm8] 45 [xmm9] 46 [xmm10] 47 [xmm11] 48 [xmm12] 49 [xmm13] 50 [xmm14] 51 [xmm15] 52 [xmm16] 53 [xmm17] 54 [xmm18] 55 [xmm19] 56 [xmm20] 57 [xmm21] 58 [xmm22] 59 [xmm23] 60 [xmm24] 61 [xmm25] 62 [xmm26] 63 [xmm27] 64 [xmm28] 65 [xmm29] 66 [xmm30] 67 [xmm31] 68 [k0] 69 [k1] 70 [k2] 71 [k3] 72 [k4] 73 [k5] 74 [k6] 75 [k7]
+;;  hardware regs used 	
+;;  regular block artificial uses 	 6 [bp] 7 [sp] 16 [argp] 19 [frame]
+;;  eh block artificial uses 	 6 [bp] 7 [sp] 16 [argp] 19 [frame]
+;;  entry block defs 	 0 [ax] 1 [dx] 2 [cx] 4 [si] 5 [di] 6 [bp] 7 [sp] 16 [argp] 19 [frame] 20 [xmm0] 21 [xmm1] 22 [xmm2] 23 [xmm3] 24 [xmm4] 25 [xmm5] 26 [xmm6] 27 [xmm7] 36 [r8] 37 [r9]
+;;  exit block uses 	 0 [ax] 6 [bp] 7 [sp] 19 [frame]
+;;  regs ever live 	 0 [ax] 4 [si] 5 [di] 7 [sp] 17 [flags]
+;;  ref usage 	r0={13d,7u} r1={7d} r2={7d} r4={11d,4u} r5={12d,5u} r6={1d,7u} r7={1d,13u} r8={6d} r9={6d} r10={6d} r11={6d} r12={6d} r13={6d} r14={6d} r15={6d} r16={1d,6u} r17={12d,2u} r18={6d} r19={1d,27u} r20={7d} r21={7d} r22={7d} r23={7d} r24={7d} r25={7d} r26={7d} r27={7d} r28={6d} r29={6d} r30={6d} r31={6d} r32={6d} r33={6d} r34={6d} r35={6d} r36={7d} r37={7d} r38={6d} r39={6d} r44={6d} r45={6d} r46={6d} r47={6d} r48={6d} r49={6d} r50={6d} r51={6d} r52={6d} r53={6d} r54={6d} r55={6d} r56={6d} r57={6d} r58={6d} r59={6d} r60={6d} r61={6d} r62={6d} r63={6d} r64={6d} r65={6d} r66={6d} r67={6d} r68={6d} r69={6d} r70={6d} r71={6d} r72={6d} r73={6d} r74={6d} r75={6d} r82={1d,1u} r83={1d,1u} r84={1d,1u} r85={1d,1u} r86={1d,1u} r87={1d,1u} r88={1d,1u} r89={1d,1u} r90={1d,1u} r91={1d,1u} r92={1d,1u} r93={1d,1u} r94={1d,1u} r95={1d,1u} r96={1d,1u} 
+;;    total ref usage 543{457d,86u,0e} in 50{44 regular + 6 call} insns.
+(note 1 0 4 NOTE_INSN_DELETED)
+(note 4 1 2 2 [bb 2] NOTE_INSN_BASIC_BLOCK)
+(note 2 4 3 2 NOTE_INSN_FUNCTION_BEG)
+(insn 3 2 6 2 (parallel [
+            (set (mem/v/f/c:DI (plus:DI (reg/f:DI 19 frame)
+                        (const_int -8 [0xfffffffffffffff8])) [2 D.2360+0 S8 A64])
+                (unspec:DI [
+                        (mem/v/f:DI (const_int 40 [0x28]) [0 MEM[(<address-space-1> long unsigned int *)40B]+0 S8 A64 AS1])
+                    ] UNSPEC_SP_SET))
+            (set (scratch:DI)
+                (const_int 0 [0]))
+            (clobber (reg:CC 17 flags))
+        ]) "main.c":9:1 1159 {stack_protect_set_1_di}
+     (nil))
+(insn 6 3 7 2 (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -24 [0xffffffffffffffe8])) [1 a+0 S4 A64])
+        (const_int 0 [0])) "main.c":11:7 75 {*movsi_internal}
+     (nil))
+(insn 7 6 8 2 (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -20 [0xffffffffffffffec])) [1 b+0 S4 A32])
+        (const_int 1 [0x1])) "main.c":12:7 75 {*movsi_internal}
+     (nil))
+(insn 8 7 9 2 (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -16 [0xfffffffffffffff0])) [1 i+0 S4 A64])
+        (const_int 1 [0x1])) "main.c":13:7 75 {*movsi_internal}
+     (nil))
+(insn 9 8 10 2 (set (reg:DI 85)
+        (symbol_ref/f:DI ("*.LC0") [flags 0x2]  <var_decl 0x7ff6d7af55a0 *.LC0>)) "main.c":14:5 74 {*movdi_internal}
+     (nil))
+(insn 10 9 11 2 (set (reg:DI 5 di)
+        (reg:DI 85)) "main.c":14:5 74 {*movdi_internal}
+     (expr_list:REG_EQUAL (symbol_ref/f:DI ("*.LC0") [flags 0x2]  <var_decl 0x7ff6d7af55a0 *.LC0>)
+        (nil)))
+(insn 11 10 12 2 (set (reg:QI 0 ax)
+        (const_int 0 [0])) "main.c":14:5 77 {*movqi_internal}
+     (nil))
+(call_insn 12 11 13 2 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("printf") [flags 0x41]  <function_decl 0x7ff6d7a0e100 printf>) [0 __builtin_printf S1 A8])
+            (const_int 0 [0]))) "main.c":14:5 824 {*call_value}
+     (nil)
+    (expr_list (use (reg:QI 0 ax))
+        (expr_list:DI (use (reg:DI 5 di))
+            (nil))))
+(insn 13 12 14 2 (parallel [
+            (set (reg:DI 86)
+                (plus:DI (reg/f:DI 19 frame)
+                    (const_int -28 [0xffffffffffffffe4])))
+            (clobber (reg:CC 17 flags))
+        ]) "main.c":15:5 210 {*adddi_1}
+     (nil))
+(insn 14 13 15 2 (set (reg:DI 4 si)
+        (reg:DI 86)) "main.c":15:5 74 {*movdi_internal}
+     (nil))
+(insn 15 14 16 2 (set (reg:DI 87)
+        (symbol_ref/f:DI ("*.LC1") [flags 0x2]  <var_decl 0x7ff6d7af5630 *.LC1>)) "main.c":15:5 74 {*movdi_internal}
+     (nil))
+(insn 16 15 17 2 (set (reg:DI 5 di)
+        (reg:DI 87)) "main.c":15:5 74 {*movdi_internal}
+     (expr_list:REG_EQUAL (symbol_ref/f:DI ("*.LC1") [flags 0x2]  <var_decl 0x7ff6d7af5630 *.LC1>)
+        (nil)))
+(insn 17 16 18 2 (set (reg:QI 0 ax)
+        (const_int 0 [0])) "main.c":15:5 77 {*movqi_internal}
+     (nil))
+(call_insn 18 17 19 2 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("*__isoc99_scanf") [flags 0x41]  <function_decl 0x7ff6d7a0ed00 scanf>) [0 __builtin_scanf S1 A8])
+            (const_int 0 [0]))) "main.c":15:5 824 {*call_value}
+     (nil)
+    (expr_list (use (reg:QI 0 ax))
+        (expr_list:DI (use (reg:DI 5 di))
+            (expr_list:DI (use (reg:DI 4 si))
+                (nil)))))
+(insn 19 18 20 2 (set (reg:SI 88)
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -24 [0xffffffffffffffe8])) [1 a+0 S4 A64])) "main.c":16:5 75 {*movsi_internal}
+     (nil))
+(insn 20 19 21 2 (set (reg:SI 4 si)
+        (reg:SI 88)) "main.c":16:5 75 {*movsi_internal}
+     (nil))
+(insn 21 20 22 2 (set (reg:DI 89)
+        (symbol_ref/f:DI ("*.LC2") [flags 0x2]  <var_decl 0x7ff6d7af56c0 *.LC2>)) "main.c":16:5 74 {*movdi_internal}
+     (nil))
+(insn 22 21 23 2 (set (reg:DI 5 di)
+        (reg:DI 89)) "main.c":16:5 74 {*movdi_internal}
+     (expr_list:REG_EQUAL (symbol_ref/f:DI ("*.LC2") [flags 0x2]  <var_decl 0x7ff6d7af56c0 *.LC2>)
+        (nil)))
+(insn 23 22 24 2 (set (reg:QI 0 ax)
+        (const_int 0 [0])) "main.c":16:5 77 {*movqi_internal}
+     (nil))
+(call_insn 24 23 25 2 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("printf") [flags 0x41]  <function_decl 0x7ff6d7a0e100 printf>) [0 __builtin_printf S1 A8])
+            (const_int 0 [0]))) "main.c":16:5 824 {*call_value}
+     (nil)
+    (expr_list (use (reg:QI 0 ax))
+        (expr_list:DI (use (reg:DI 5 di))
+            (expr_list:SI (use (reg:SI 4 si))
+                (nil)))))
+(insn 25 24 26 2 (set (reg:SI 90)
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -20 [0xffffffffffffffec])) [1 b+0 S4 A32])) "main.c":17:5 75 {*movsi_internal}
+     (nil))
+(insn 26 25 27 2 (set (reg:SI 4 si)
+        (reg:SI 90)) "main.c":17:5 75 {*movsi_internal}
+     (nil))
+(insn 27 26 28 2 (set (reg:DI 91)
+        (symbol_ref/f:DI ("*.LC2") [flags 0x2]  <var_decl 0x7ff6d7af56c0 *.LC2>)) "main.c":17:5 74 {*movdi_internal}
+     (nil))
+(insn 28 27 29 2 (set (reg:DI 5 di)
+        (reg:DI 91)) "main.c":17:5 74 {*movdi_internal}
+     (expr_list:REG_EQUAL (symbol_ref/f:DI ("*.LC2") [flags 0x2]  <var_decl 0x7ff6d7af56c0 *.LC2>)
+        (nil)))
+(insn 29 28 30 2 (set (reg:QI 0 ax)
+        (const_int 0 [0])) "main.c":17:5 77 {*movqi_internal}
+     (nil))
+(call_insn 30 29 71 2 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("printf") [flags 0x41]  <function_decl 0x7ff6d7a0e100 printf>) [0 __builtin_printf S1 A8])
+            (const_int 0 [0]))) "main.c":17:5 824 {*call_value}
+     (nil)
+    (expr_list (use (reg:QI 0 ax))
+        (expr_list:DI (use (reg:DI 5 di))
+            (expr_list:SI (use (reg:SI 4 si))
+                (nil)))))
+(jump_insn 71 30 72 2 (set (pc)
+        (label_ref 47)) "main.c":18:11 -1
+     (nil)
+ -> 47)
+(barrier 72 71 50)
+(code_label 50 72 33 3 3 (nil) [1 uses])
+(note 33 50 34 3 [bb 3] NOTE_INSN_BASIC_BLOCK)
+(insn 34 33 35 3 (set (reg:SI 92)
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -20 [0xffffffffffffffec])) [1 b+0 S4 A32])) "main.c":20:11 75 {*movsi_internal}
+     (nil))
+(insn 35 34 36 3 (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -12 [0xfffffffffffffff4])) [1 t+0 S4 A32])
+        (reg:SI 92)) "main.c":20:11 75 {*movsi_internal}
+     (nil))
+(insn 36 35 37 3 (set (reg:SI 93)
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -24 [0xffffffffffffffe8])) [1 a+0 S4 A64])) "main.c":21:11 75 {*movsi_internal}
+     (nil))
+(insn 37 36 38 3 (parallel [
+            (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                        (const_int -20 [0xffffffffffffffec])) [1 b+0 S4 A32])
+                (plus:SI (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                            (const_int -20 [0xffffffffffffffec])) [1 b+0 S4 A32])
+                    (reg:SI 93)))
+            (clobber (reg:CC 17 flags))
+        ]) "main.c":21:11 209 {*addsi_1}
+     (nil))
+(insn 38 37 39 3 (set (reg:SI 94)
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -20 [0xffffffffffffffec])) [1 b+0 S4 A32])) "main.c":22:9 75 {*movsi_internal}
+     (nil))
+(insn 39 38 40 3 (set (reg:SI 4 si)
+        (reg:SI 94)) "main.c":22:9 75 {*movsi_internal}
+     (nil))
+(insn 40 39 41 3 (set (reg:DI 95)
+        (symbol_ref/f:DI ("*.LC2") [flags 0x2]  <var_decl 0x7ff6d7af56c0 *.LC2>)) "main.c":22:9 74 {*movdi_internal}
+     (nil))
+(insn 41 40 42 3 (set (reg:DI 5 di)
+        (reg:DI 95)) "main.c":22:9 74 {*movdi_internal}
+     (expr_list:REG_EQUAL (symbol_ref/f:DI ("*.LC2") [flags 0x2]  <var_decl 0x7ff6d7af56c0 *.LC2>)
+        (nil)))
+(insn 42 41 43 3 (set (reg:QI 0 ax)
+        (const_int 0 [0])) "main.c":22:9 77 {*movqi_internal}
+     (nil))
+(call_insn 43 42 44 3 (set (reg:SI 0 ax)
+        (call (mem:QI (symbol_ref:DI ("printf") [flags 0x41]  <function_decl 0x7ff6d7a0e100 printf>) [0 __builtin_printf S1 A8])
+            (const_int 0 [0]))) "main.c":22:9 824 {*call_value}
+     (nil)
+    (expr_list (use (reg:QI 0 ax))
+        (expr_list:DI (use (reg:DI 5 di))
+            (expr_list:SI (use (reg:SI 4 si))
+                (nil)))))
+(insn 44 43 45 3 (set (reg:SI 96)
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -12 [0xfffffffffffffff4])) [1 t+0 S4 A32])) "main.c":23:11 75 {*movsi_internal}
+     (nil))
+(insn 45 44 46 3 (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -24 [0xffffffffffffffe8])) [1 a+0 S4 A64])
+        (reg:SI 96)) "main.c":23:11 75 {*movsi_internal}
+     (nil))
+(insn 46 45 47 3 (parallel [
+            (set (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                        (const_int -16 [0xfffffffffffffff0])) [1 i+0 S4 A64])
+                (plus:SI (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                            (const_int -16 [0xfffffffffffffff0])) [1 i+0 S4 A64])
+                    (const_int 1 [0x1])))
+            (clobber (reg:CC 17 flags))
+        ]) "main.c":24:11 209 {*addsi_1}
+     (nil))
+(code_label 47 46 48 4 2 (nil) [1 uses])
+(note 48 47 49 4 [bb 4] NOTE_INSN_BASIC_BLOCK)
+(insn 49 48 51 4 (set (reg:SI 82 [ n.0_1 ])
+        (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                (const_int -28 [0xffffffffffffffe4])) [1 n+0 S4 A32])) "main.c":18:14 75 {*movsi_internal}
+     (nil))
+(insn 51 49 52 4 (set (reg:CCGC 17 flags)
+        (compare:CCGC (mem/c:SI (plus:DI (reg/f:DI 19 frame)
+                    (const_int -16 [0xfffffffffffffff0])) [1 i+0 S4 A64])
+            (reg:SI 82 [ n.0_1 ]))) "main.c":18:14 11 {*cmpsi_1}
+     (nil))
+(jump_insn 52 51 53 4 (set (pc)
+        (if_then_else (lt (reg:CCGC 17 flags)
+                (const_int 0 [0]))
+            (label_ref 50)
+            (pc))) "main.c":18:14 806 {*jcc}
+     (nil)
+ -> 50)
+(note 53 52 54 5 [bb 5] NOTE_INSN_BASIC_BLOCK)
+(insn 54 53 57 5 (set (reg:SI 83 [ _14 ])
+        (const_int 0 [0])) "main.c":26:12 75 {*movsi_internal}
+     (nil))
+(insn 57 54 61 5 (set (reg:SI 84 [ <retval> ])
+        (reg:SI 83 [ _14 ])) "main.c":27:1 75 {*movsi_internal}
+     (nil))
+(insn 61 57 62 5 (parallel [
+            (set (reg:CCZ 17 flags)
+                (unspec:CCZ [
+                        (mem/v/f/c:DI (plus:DI (reg/f:DI 19 frame)
+                                (const_int -8 [0xfffffffffffffff8])) [2 D.2360+0 S8 A64])
+                        (mem/v/f:DI (const_int 40 [0x28]) [0 MEM[(<address-space-1> long unsigned int *)40B]+0 S8 A64 AS1])
+                    ] UNSPEC_SP_TEST))
+            (clobber (scratch:DI))
+        ]) "main.c":27:1 1164 {stack_protect_test_1_di}
+     (nil))
+(jump_insn 62 61 69 5 (set (pc)
+        (if_then_else (eq (reg:CCZ 17 flags)
+                (const_int 0 [0]))
+            (label_ref 65)
+            (pc))) "main.c":27:1 806 {*jcc}
+     (nil)
+ -> 65)
+(note 69 62 63 6 [bb 6] NOTE_INSN_BASIC_BLOCK)
+(call_insn 63 69 64 6 (call (mem:QI (symbol_ref:DI ("__stack_chk_fail") [flags 0x41]  <function_decl 0x7ff6d7afe700 __stack_chk_fail>) [0 __stack_chk_fail S1 A8])
+        (const_int 0 [0])) "main.c":27:1 813 {*call}
+     (expr_list:REG_ARGS_SIZE (const_int 0 [0])
+        (expr_list:REG_NORETURN (const_int 0 [0])
+            (expr_list:REG_EH_REGION (const_int 0 [0])
+                (nil))))
+    (nil))
+(barrier 64 63 65)
+(code_label 65 64 70 7 5 (nil) [1 uses])
+(note 70 65 66 7 [bb 7] NOTE_INSN_BASIC_BLOCK)
+(insn 66 70 67 7 (set (reg/i:SI 0 ax)
+        (reg:SI 84 [ <retval> ])) "main.c":27:1 75 {*movsi_internal}
+     (nil))
+(insn 67 66 0 7 (use (reg/i:SI 0 ax)) "main.c":27:1 -1
+     (nil))
